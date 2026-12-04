@@ -249,7 +249,7 @@ function AuthPage() {
                     onChange={(e) => setKeepSignedIn(e.target.checked)}
                     className="h-4 w-4 rounded border-input accent-primary"
                   />
-                  Manter conectado por 8 horas neste dispositivo
+                  Manter conectado neste dispositivo
                 </label>
               )}
               {mode === "signup" && (

@@ -3,11 +3,9 @@ import { supabase } from "@/integrations/supabase/client";
 const KEY = "qap.session-expires-at";
 const PREF_KEY = "qap.keep-signed-in";
 const TAB_KEY = "qap.session-tab-open";
-const HOUR = 60 * 60 * 1000;
 
-// Com "Manter conectado" o usuário fica logado por 8 horas ininterruptas.
+// Com "Manter conectado" o usuário fica logado até sair manualmente.
 // Sem marcar, a sessão dura enquanto a aba estiver aberta (encerra ao fechar a aba/navegador).
-const KEEP_MS = 8 * HOUR;
 
 export function getKeepSignedInPreference(): boolean {
   try {
@@ -23,8 +21,7 @@ export function setSessionLifetime(keep: boolean) {
   try {
     localStorage.setItem(PREF_KEY, keep ? "1" : "0");
     if (keep) {
-      const expiresAt = Date.now() + KEEP_MS;
-      localStorage.setItem(KEY, String(expiresAt));
+      localStorage.removeItem(KEY);
       sessionStorage.removeItem(TAB_KEY);
     } else {
       // Sessão apenas enquanto a aba viver: marca a aba atual.
@@ -57,16 +54,8 @@ export async function enforceSessionLifetime(): Promise<boolean> {
     const { data } = await supabase.auth.getSession();
     if (!data.session) return false;
 
-    const expiresRaw = localStorage.getItem(KEY);
-    if (expiresRaw) {
-      const expiresAt = Number(expiresRaw);
-      if (Number.isFinite(expiresAt) && Date.now() >= expiresAt) {
-        clearSessionLifetime();
-        await supabase.auth.signOut();
-        return true;
-      }
-      return false;
-    }
+    // Limite antigo de 8h: removido, "Manter conectado" não expira mais.
+    localStorage.removeItem(KEY);
 
     // Sem expiração persistida: só encerra se o usuário escolheu sessão temporária
     // E a aba atual não é a que iniciou a sessão.
