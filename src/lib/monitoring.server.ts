@@ -22,15 +22,30 @@ export function hashIp(ip: string | null | undefined): string | null {
 }
 
 const EMAIL_RE = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
+const CPF_RE = /\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g;
+const CEP_RE = /\b\d{5}-\d{3}\b/g;
+const PHONE_RE = /(?:\+?55\s?)?\(?\d{2}\)?\s?9?\d{4}[-\s]?\d{4}\b/g;
+const BLOCKED_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
-/** Remove endereços de email de qualquer texto/objeto antes de gravar em logs. */
+function redactText(s: string): string {
+  return s
+    .replace(EMAIL_RE, "[email]")
+    .replace(CPF_RE, "[cpf]")
+    .replace(CEP_RE, "[cep]")
+    .replace(PHONE_RE, "[telefone]");
+}
+
+/** Remove emails, CPF, CEP e telefones de qualquer texto/objeto antes de gravar em logs. */
 export function redactPII<T>(value: T, depth = 0): T {
-  if (typeof value === "string") return value.replace(EMAIL_RE, "[email]") as T;
+  if (typeof value === "string") return redactText(value) as T;
   if (depth > 6 || value === null || typeof value !== "object") return value;
   if (Array.isArray(value)) return value.map((v) => redactPII(v, depth + 1)) as T;
-  const out: Record<string, unknown> = {};
+  const out: Record<string, unknown> = Object.create(null);
   for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
-    out[redactPII(k)] = redactPII(v, depth + 1);
+    if (BLOCKED_KEYS.has(k)) continue;
+    const key = redactPII(k);
+    if (BLOCKED_KEYS.has(key)) continue;
+    out[key] = redactPII(v, depth + 1);
   }
   return out as T;
 }

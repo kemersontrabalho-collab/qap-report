@@ -15,7 +15,18 @@ const bodySchema = z.object({
   message: z.string().min(1).max(4000),
   stack: z.string().max(8000).optional(),
   route: z.string().max(512).optional(),
-  metadata: z.record(z.unknown()).optional(),
+  // Apenas campos técnicos conhecidos; dados livres nunca são gravados.
+  metadata: z
+    .object({
+      filename: z.string().max(512).optional(),
+      line: z.number().int().optional(),
+      col: z.number().int().optional(),
+      mechanism: z.string().max(64).optional(),
+      name: z.string().max(512).optional(),
+      duration: z.number().optional(),
+    })
+    .strip()
+    .optional(),
 });
 
 async function resolveUserIdFromBearer(request: Request): Promise<string | null> {
