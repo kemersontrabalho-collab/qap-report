@@ -43,6 +43,13 @@
       "when": 1795656315137,
       "tag": "0005_renewal_balance_and_nonempty_bulletins",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796355358045,
+      "tag": "0006_restrict_bulletin_templates_to_premium",
+      "breakpoints": true
     }
   ]
 }
