@@ -12,7 +12,13 @@ export type SeizedItem = {
   serial?: string; // numeração ou IMEI
 };
 
-export type PartyRole = "vitima" | "autor" | "testemunha" | "condutor" | "outro";
+export type PartyRole =
+  | "vitima"
+  | "autor"
+  | "testemunha"
+  | "condutor"
+  | "abordado"
+  | "outro";
 export type InvolvedParty = {
   id: string;
   role: PartyRole;
@@ -35,6 +41,7 @@ export const ROLE_LABEL: Record<PartyRole, string> = {
   autor: "Autor",
   testemunha: "Testemunha",
   condutor: "Condutor",
+  abordado: "Abordado",
   outro: "Outro",
 };
 
