@@ -25,7 +25,7 @@ export const adminLogin = createServerFn({ method: "POST" })
         severity: "warning",
         message: "Tentativa de login administrativo falhou",
         route: "/admin",
-        metadata: { usernameAttempt: (data.username ?? "").slice(0, 120) },
+        metadata: { usernameProvided: Boolean(data.username) },
         userAgent: getRequestHeader("user-agent") ?? null,
         ip: getRequestIP({ xForwardedFor: true }) ?? null,
       });
