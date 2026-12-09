@@ -308,14 +308,14 @@ function SettingsPage() {
             <BookOpen className="h-4 w-4" /> Tutorial do aplicativo
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Um guia passo a passo mostrando como usar cada parte do QAP Report: painel, criação de
-            boletins, IA, casos semelhantes, PDF e mais.
+            Vídeo narrado mostrando cada parte do QAP Report: painel, criação de boletins, IA,
+            análise jurídica, PDF e mais. O passo a passo interativo continua disponível.
           </p>
           <button
             onClick={() => tutorialStore.open()}
             className="mt-4 inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm hover:bg-accent"
           >
-            <BookOpen className="h-4 w-4" /> Iniciar tutorial
+            <BookOpen className="h-4 w-4" /> Assistir vídeo demonstrativo
           </button>
         </section>
 

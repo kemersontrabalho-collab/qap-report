@@ -125,7 +125,7 @@ function TermsPage() {
 
       <h2>8. Pagamento, assinatura e cancelamento</h2>
       <p>
-        Todas as contas começam no plano free, com teste gratuito de 24 horas. O único plano pago
+        Todas as contas começam no plano free, com teste gratuito de 7 dias (uma semana). O único plano pago
         é mensal, por R$ 10,00, via Pix com aprovação administrativa. Após o teste, informar um
         pagamento ou enviar o comprovante não libera as ferramentas: é necessário que o administrador
         aprove o pagamento, ressalvados cupons, cortesias e acesso de fundador válidos.

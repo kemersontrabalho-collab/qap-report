@@ -15,7 +15,7 @@ function formatRemaining(ms: number): string {
 
 /**
  * Aviso fixo no topo do painel:
- * - Trial ativo: mostra tempo restante das 24h de teste.
+ * - Trial ativo: mostra tempo restante dos 7 dias de teste.
  * - Trial expirado sem plano: mostra "Seu tempo de teste ACABOU".
  * - Plano ativo/vitalício: não renderiza nada.
  */

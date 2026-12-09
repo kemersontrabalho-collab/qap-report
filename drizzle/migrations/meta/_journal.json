@@ -50,6 +50,13 @@
       "when": 1796355358045,
       "tag": "0006_restrict_bulletin_templates_to_premium",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796840602733,
+      "tag": "0007_trial_seven_days",
+      "breakpoints": true
     }
   ]
 }

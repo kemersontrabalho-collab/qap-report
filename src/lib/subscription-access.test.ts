@@ -18,15 +18,16 @@ beforeAll(async () => {
     CREATE TABLE pix_payment_requests(id uuid PRIMARY KEY,user_id uuid,plan text,status text,decided_at timestamptz,decided_by uuid);
     CREATE TABLE bulletins(id uuid); CREATE TABLE bulletin_presets(id uuid);`);
   await db.exec(readFileSync(new URL("../../drizzle/migrations/0003_free_trial_and_atomic_pix_access.sql", import.meta.url), "utf8"));
+  await db.exec(readFileSync(new URL("../../drizzle/migrations/0007_trial_seven_days.sql", import.meta.url), "utf8").replace(/CREATE OR REPLACE FUNCTION public.create_trial_subscription[\s\S]*$/, ""));
   await db.exec(`CREATE TRIGGER signup AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_user();`);
 });
 afterAll(() => db.close());
 
-it("cada conta nasce free com exatamente 24 horas de teste", async () => {
+it("cada conta nasce free com exatamente 7 dias de teste", async () => {
   await db.exec(`INSERT INTO auth.users VALUES ('${user}','test@example.invalid','{}');`);
   const { rows } = await db.query<{ plan: string; hours: number }>(`SELECT plan,extract(epoch FROM (trial_ends_at-current_period_start))/3600 AS hours FROM subscriptions WHERE user_id='${user}'`);
   expect(rows[0]?.plan).toBe("free");
-  expect(Number(rows[0]?.hours)).toBe(24);
+  expect(Number(rows[0]?.hours)).toBe(168);
 });
 
 it("teste vencido e Pix pendente não liberam ferramentas; aprovação libera por 30 dias", async () => {

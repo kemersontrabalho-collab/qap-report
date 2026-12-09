@@ -275,7 +275,7 @@ function Landing() {
             >
               {[
                 ["3", "tipos de boletim"],
-                ["24h", "de teste"],
+                ["7 dias", "de teste"],
                 ["100%", "dados isolados"],
               ].map(([value, label]) => (
                 <div key={label} className="stack-8 bg-card px-4 py-4 sm:px-5">
@@ -393,7 +393,7 @@ function Landing() {
           <div className="measure">
             <h2 className="text-fluid-2xl font-bold">Preço simples e transparente.</h2>
             <p className="mt-3 text-fluid-base text-muted-foreground">
-              24 horas de teste gratuito ao criar a conta. Depois, um único plano.
+              7 dias de teste gratuito ao criar a conta. Depois, um único plano.
             </p>
           </div>
 
@@ -416,7 +416,7 @@ function Landing() {
               search={{ mode: "signup" }}
               className="mt-7 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground"
             >
-              Começar teste de 24h
+              Começar teste de 7 dias
             </Link>
             <p className="mt-4 text-xs text-muted-foreground">
               Valores em reais (BRL), com impostos aplicáveis calculados no checkout. Assinatura
@@ -446,7 +446,7 @@ function Landing() {
               Comece o turno com o relatório pronto.
             </h2>
             <p className="relative mx-auto mt-4 max-w-xl text-fluid-base text-primary-foreground/80">
-              Crie sua conta e tenha 24 horas de acesso completo para testar em ocorrências reais.
+              Crie sua conta e tenha 7 dias de acesso completo para testar em ocorrências reais.
             </p>
             <Link
               to="/auth"

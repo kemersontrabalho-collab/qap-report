@@ -1,5 +1,5 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { tutorialStore, useTutorialOpen } from "@/lib/tutorial-store";
 
@@ -8,6 +8,10 @@ import { tutorialStore, useTutorialOpen } from "@/lib/tutorial-store";
 // interna sem alterar o comportamento percebido (abre em milissegundos).
 const TutorialModal = lazy(() =>
   import("@/components/TutorialModal").then((m) => ({ default: m.TutorialModal })),
+);
+
+const VideoTutorialModal = lazy(() =>
+  import("@/components/VideoTutorialModal").then((m) => ({ default: m.VideoTutorialModal })),
 );
 
 // Rotas que NÃO exigem assinatura ativa (usuário sem plano ainda pode acessar).
@@ -20,6 +24,11 @@ async function getPremiumStatus(userId: string): Promise<boolean> {
 
 function AuthenticatedLayout() {
   const open = useTutorialOpen();
+  // O vídeo narrado é o tutorial principal; o tour interativo fica como opção.
+  const [tour, setTour] = useState(false);
+  useEffect(() => {
+    if (!open) setTour(false);
+  }, [open]);
   const { user } = Route.useRouteContext();
 
   // Primeiro acesso da conta: o tour abre sozinho (uma única vez por usuário).
@@ -37,7 +46,11 @@ function AuthenticatedLayout() {
       <Outlet />
       {open && (
         <Suspense fallback={null}>
-          <TutorialModal open onClose={tutorialStore.close} />
+          {tour ? (
+            <TutorialModal open onClose={tutorialStore.close} />
+          ) : (
+            <VideoTutorialModal onClose={tutorialStore.close} onStartTour={() => setTour(true)} />
+          )}
         </Suspense>
       )}
     </>
