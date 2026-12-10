@@ -68,6 +68,8 @@ async function authorizeCaller(token: string): Promise<void> {
   if (!premium) throw new Error("Seu período de teste acabou. Assine um plano para continuar.");
 }
 
+const ACCESS_RECHECK_MS = 60_000;
+
 export function getLiveConfig(): LiveConfig {
   const config: LiveConfig = {
     ...liveSettings,
@@ -328,6 +330,7 @@ export function bindLiveConnection(
   function finish() {
     if (finished) return;
     finished = closing = true;
+    clearInterval(accessTimer);
     clearTimeout(startTimer);
     clearTimeout(restartTimer);
     clearGreeting();
@@ -337,9 +340,12 @@ export function bindLiveConnection(
     close(browser);
   }
 
+  let accessTimer: ReturnType<typeof setInterval> | undefined;
+
   function stop() {
     if (closing) return;
     closing = true;
+    clearInterval(accessTimer);
     discardPendingWork();
     clearTimeout(startTimer);
     clearGreeting();
@@ -533,6 +539,13 @@ export function bindLiveConnection(
       return;
     }
     gateway = accepted;
+    accessTimer = setInterval(() => {
+      authorizeCaller(token).catch(() => {
+        if (closing) return;
+        emit({ type: "app.error", error: { message: "Seu acesso terminou. A conversa foi encerrada." } });
+        stop();
+      });
+    }, ACCESS_RECHECK_MS);
     execution.waitUntil(
       (async () => {
         try {
