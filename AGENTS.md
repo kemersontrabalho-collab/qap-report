@@ -22,3 +22,4 @@
 - Renew Pix atomically from the remaining paid or finite courtesy balance, retaining lifetime access and rejecting duplicate approvals; why: early payment must not remove existing access days.
 - Keep signup consent explicit and versioned, and require consent before starting social sign-in because the provider may create an account; why: no registration action should silently imply acceptance.
 - The narrated video is the primary tutorial, with the interactive tour reachable from it; why: one entry point keeps first-run and Settings consistent.
+- Public error reports persist only server-selected messages, recognized event types and numeric measurements via publicErrorDiagnostics; why: pattern redaction cannot reliably detect addresses or other personal prose.

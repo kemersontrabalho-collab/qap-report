@@ -19,3 +19,7 @@
 - [x] Testar regras de acesso em PostgreSQL isolado e telas de assinatura/configurações com a conta conectada; sem aprovar pagamentos reais.
 - [x] Teste grátis de 7 dias para novas contas, com textos da página inicial, termos e aviso atualizados.
 - [x] Vídeo narrado como tutorial principal (primeiro acesso e Configurações), mantendo o passo a passo interativo como opção.
+
+# Alertas de segurança selecionados
+- [x] Impedir gravação de endereços nos relatórios públicos de erros; cinco testes aprovados e envio real conferido no banco sem textos livres.
+- [ ] Substituir cupons previsíveis por códigos aleatórios: aguarda autorização para invalidar os códigos antigos, preservando acessos já concedidos.

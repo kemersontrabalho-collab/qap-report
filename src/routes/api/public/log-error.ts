@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { getRequestIP, getRequestHeader } from "@tanstack/react-start/server";
+import { getRequestIP } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { logError } from "@/lib/monitoring.server";
+import { publicErrorDiagnostics } from "@/lib/public-error-report";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -68,14 +69,8 @@ export const Route = createFileRoute("/api/public/log-error")({
           // quando a requisição carrega um bearer Supabase válido.
           const userId = await resolveUserIdFromBearer(request);
           await logError({
-            category: parsed.data.category,
-            severity: parsed.data.severity,
-            message: parsed.data.message,
-            stack: parsed.data.stack ?? null,
-            route: parsed.data.route ?? null,
+            ...publicErrorDiagnostics(parsed.data),
             userId,
-            metadata: parsed.data.metadata ?? {},
-            userAgent: getRequestHeader("user-agent") ?? null,
             ip: getRequestIP({ xForwardedFor: true }) ?? null,
           });
 
