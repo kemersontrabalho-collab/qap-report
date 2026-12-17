@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
+import { COUPON_CODE_PATTERN, normalizeCouponCode } from "./coupon-code";
 
 const planSchema = z.enum(["mensal"]);
 
@@ -91,11 +92,9 @@ export const cancelPixRequest = createServerFn({ method: "POST" })
 export const redeemCoupon = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: { code: string }) => {
-    const cleaned = String(data.code ?? "")
-      .toUpperCase()
-      .replace(/[^A-Z0-9]/g, "");
-    if (cleaned.length < 4) {
-      throw new Error("Código inválido. Use apenas letras e números.");
+    const cleaned = normalizeCouponCode(z.string().max(100).parse(data.code));
+    if (!COUPON_CODE_PATTERN.test(cleaned)) {
+      throw new Error("Código inválido. Copie o código completo recebido.");
     }
     return { code: cleaned };
   })

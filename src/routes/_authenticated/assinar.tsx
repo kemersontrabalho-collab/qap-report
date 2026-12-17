@@ -11,6 +11,7 @@ import {
   redeemCoupon,
 } from "@/lib/subscription.functions";
 import { supabase } from "@/integrations/supabase/client";
+import { COUPON_CODE_PATTERN, normalizeCouponCode } from "@/lib/coupon-code";
 
 import {
   Loader2,
@@ -284,7 +285,7 @@ function HasCouponStep({
 function CouponStep({ onBack, onRedeemed }: { onBack: () => void; onRedeemed: () => void }) {
   const redeemFn = useServerFn(redeemCoupon);
   const [rawCode, setRawCode] = useState("");
-  const clean = rawCode.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const clean = normalizeCouponCode(rawCode);
 
   const mut = useMutation({
     mutationFn: () => redeemFn({ data: { code: clean } }),
@@ -309,8 +310,8 @@ function CouponStep({ onBack, onRedeemed }: { onBack: () => void; onRedeemed: ()
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          if (clean.length < 4) {
-            toast.error("Código muito curto.");
+          if (!COUPON_CODE_PATTERN.test(clean)) {
+            toast.error("Copie o código completo recebido.");
             return;
           }
           mut.mutate();
@@ -320,8 +321,8 @@ function CouponStep({ onBack, onRedeemed }: { onBack: () => void; onRedeemed: ()
         <input
           value={rawCode}
           onChange={(e) => setRawCode(e.target.value)}
-          placeholder="EX: QAPFREE30"
-          maxLength={40}
+          placeholder="Cole seu código completo"
+          maxLength={100}
           autoCapitalize="characters"
           autoComplete="off"
           spellCheck={false}
@@ -334,7 +335,7 @@ function CouponStep({ onBack, onRedeemed }: { onBack: () => void; onRedeemed: ()
         )}
         <button
           type="submit"
-          disabled={mut.isPending || clean.length < 4}
+          disabled={mut.isPending || !COUPON_CODE_PATTERN.test(clean)}
           className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-60"
         >
           {mut.isPending ? (

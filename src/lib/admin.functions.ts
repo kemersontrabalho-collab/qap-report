@@ -210,12 +210,16 @@ export const adminListCoupons = createServerFn({ method: "GET" }).handler(async 
 export const adminCreateCoupon = createServerFn({ method: "POST" })
   .inputValidator(
     (d: {
-      code: string;
       duration_months: number;
       max_uses: number;
       grants_lifetime: boolean;
       expires_at?: string | null;
-    }) => d,
+    }) => z.object({
+      duration_months: z.number().int().min(1),
+      max_uses: z.number().int().min(1),
+      grants_lifetime: z.boolean(),
+      expires_at: z.string().nullable().optional(),
+    }).parse(d),
   )
   .handler(async ({ data }) => {
     await requireAdminSession();
@@ -229,7 +233,8 @@ export const adminCreateCoupon = createServerFn({ method: "POST" })
     if (!founder?.user_id)
       throw new Error("Nenhum usuário fundador cadastrado para atribuir o cupom.");
     const { error } = await sb.from("coupons").insert({
-      code: data.code.trim(),
+      // The insert trigger replaces this with a cryptographically random code.
+      code: "",
       duration_months: data.duration_months,
       max_uses: data.max_uses,
       grants_lifetime: data.grants_lifetime,

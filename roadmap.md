@@ -22,4 +22,4 @@
 
 # Alertas de segurança selecionados
 - [x] Impedir gravação de endereços nos relatórios públicos de erros; cinco testes aprovados e envio real conferido no banco sem textos livres.
-- [ ] Substituir cupons previsíveis por códigos aleatórios: aguarda autorização para invalidar os códigos antigos, preservando acessos já concedidos.
+- [x] Gerar cupons aleatórios automaticamente e impedir códigos escolhidos ou alterados; não havia cupons antigos para invalidar. Validar criação e resgate em banco isolado.

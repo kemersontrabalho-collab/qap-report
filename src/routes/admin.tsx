@@ -630,7 +630,6 @@ function CouponsPanel() {
   const deleteFn = useServerFn(adminDeleteCoupon);
   const { data, isLoading } = useQuery({ queryKey: ["admin-coupons"], queryFn: () => listFn() });
 
-  const [code, setCode] = useState("");
   const [months, setMonths] = useState(1);
   const [maxUses, setMaxUses] = useState(10);
   const [lifetime, setLifetime] = useState(false);
@@ -640,7 +639,6 @@ function CouponsPanel() {
     mutationFn: () =>
       createFn({
         data: {
-          code,
           duration_months: months,
           max_uses: maxUses,
           grants_lifetime: lifetime,
@@ -649,7 +647,6 @@ function CouponsPanel() {
       }),
     onSuccess: () => {
       toast.success("Cupom criado");
-      setCode("");
       setMonths(1);
       setMaxUses(10);
       setLifetime(false);
@@ -687,14 +684,9 @@ function CouponsPanel() {
               create.mutate();
             }}
           >
-            <div>
-              <Label>Código</Label>
-              <Input
-                value={code}
-                onChange={(e) => setCode(e.target.value.toUpperCase())}
-                required
-              />
-            </div>
+            <p className="text-sm text-muted-foreground sm:col-span-2">
+              O código seguro é gerado automaticamente e aparece na lista após a criação.
+            </p>
             <div>
               <Label>Máximo de usos</Label>
               <Input
