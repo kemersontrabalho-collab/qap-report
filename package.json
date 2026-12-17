@@ -12,7 +12,7 @@
     "format": "prettier --write ."
   },
   "dependencies": {
-    "@lovable.dev/ai-gateway": "^0.1.11",
+    "@lovable.dev/ai-gateway": "0.2.1",
     "@lovable.dev/cloud-auth-js": "^1.1.2",
     "@radix-ui/react-dialog": "^1.1.15",
     "@radix-ui/react-dropdown-menu": "^2.1.16",

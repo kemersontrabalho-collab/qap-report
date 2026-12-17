@@ -141,6 +141,7 @@ function createLiveVoice(options: LiveOptions) {
   let deadline: ReturnType<typeof setTimeout> | undefined;
   let cancelGathering: (() => void) | undefined;
   let lastAck = 0;
+  let lastTokenSent = Date.now();
   let lastHeartbeat = 0;
   let answerReceived = false;
   let finalized = false;
@@ -246,6 +247,15 @@ function createLiveVoice(options: LiveOptions) {
     try {
       send({ type: "gateway.heartbeat" });
       lastHeartbeat = Date.now();
+      if (Date.now() - lastTokenSent >= 30_000) {
+        lastTokenSent = Date.now();
+        void options
+          .getToken()
+          .then((token) => {
+            if (token && state === "active") send({ type: "app.token", token });
+          })
+          .catch(() => undefined);
+      }
     } catch {
       fail("Voice control connection failed");
     }

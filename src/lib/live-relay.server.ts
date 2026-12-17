@@ -50,6 +50,9 @@ type ProviderEvent = LiveEvent<LiveConfig["liveModel"]>;
 type DelegationEvent = Extract<ProviderEvent, { type: "session.delegation.created" }>;
 type VoiceSession = Awaited<ReturnType<typeof connectLive>>;
 
+/** Acesso realmente negado (sem assinatura/teste ativo), distinto de falhas temporárias. */
+class AccessDeniedError extends Error {}
+
 /** Só assinantes/teste ativo podem abrir uma chamada de voz (mesma regra das demais funções de IA). */
 async function authorizeCaller(token: string): Promise<void> {
   if (!token || token.split(".").length !== 3) throw new Error("Sessão expirada. Entre novamente.");
@@ -64,11 +67,14 @@ async function authorizeCaller(token: string): Promise<void> {
   const { data: claims, error } = await supabase.auth.getClaims(token);
   const userId = claims?.claims?.sub;
   if (error || !userId) throw new Error("Sessão expirada. Entre novamente.");
-  const { data: premium } = await supabase.rpc("is_premium_user", { _user_id: userId });
-  if (!premium) throw new Error("Seu período de teste acabou. Assine um plano para continuar.");
+  const { data: premium, error: rpcError } = await supabase.rpc("is_premium_user", { _user_id: userId });
+  if (rpcError) throw new Error("Serviço indisponível.");
+  if (premium !== true) throw new AccessDeniedError("Seu período de teste acabou. Assine um plano para continuar.");
 }
 
 const ACCESS_RECHECK_MS = 60_000;
+/** Falhas seguidas toleradas (rede, token vencido) antes de encerrar a chamada. */
+const MAX_RECHECK_FAILURES = 5;
 
 export function getLiveConfig(): LiveConfig {
   const config: LiveConfig = {
@@ -341,6 +347,8 @@ export function bindLiveConnection(
   }
 
   let accessTimer: ReturnType<typeof setInterval> | undefined;
+  let currentToken = "";
+  let recheckFailures = 0;
 
   function stop() {
     if (closing) return;
@@ -539,12 +547,21 @@ export function bindLiveConnection(
       return;
     }
     gateway = accepted;
+    currentToken = token;
     accessTimer = setInterval(() => {
-      authorizeCaller(token).catch(() => {
-        if (closing) return;
-        emit({ type: "app.error", error: { message: "Seu acesso terminou. A conversa foi encerrada." } });
-        stop();
-      });
+      authorizeCaller(currentToken).then(
+        () => {
+          recheckFailures = 0;
+        },
+        (error) => {
+          if (closing) return;
+          // Só encerra na hora quando o acesso foi realmente negado; falhas temporárias
+          // (rede, token ainda não renovado) precisam se repetir várias vezes seguidas.
+          if (!(error instanceof AccessDeniedError) && ++recheckFailures < MAX_RECHECK_FAILURES) return;
+          emit({ type: "app.error", error: { message: "Seu acesso terminou. A conversa foi encerrada." } });
+          stop();
+        },
+      );
     }, ACCESS_RECHECK_MS);
     execution.waitUntil(
       (async () => {
@@ -591,6 +608,10 @@ export function bindLiveConnection(
       if (event.type === "app.ready") {
         browserReady = true;
         requestGreeting();
+        return;
+      }
+      if (event.type === "app.token") {
+        if (typeof event.token === "string" && event.token.length < 8192) currentToken = event.token;
         return;
       }
       if (event.type !== "gateway.heartbeat") {
