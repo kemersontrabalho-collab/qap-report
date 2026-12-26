@@ -48,29 +48,12 @@ export const listNotifications = createServerFn({ method: "GET" })
     return { items, unread: items.filter((i) => !i.read).length };
   });
 
-const markInput = z.object({ ids: z.array(z.string().uuid()).optional() });
+const markInput = z.object({ ids: z.array(z.string().uuid()).max(LIST_LIMIT).optional() });
 
 export const markNotificationsRead = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => markInput.parse(d ?? {}))
   .handler(async ({ data, context }) => {
-    const { supabase, userId } = context;
-    let ids = data.ids;
-    if (!ids || ids.length === 0) {
-      // "Marcar todas" deve escopar exatamente na mesma consulta do listNotifications.
-      const { data: notifs } = await supabase
-        .from("notifications")
-        .select("id")
-        .or(`audience.eq.all,target_user_id.eq.${userId}`)
-        .order("created_at", { ascending: false })
-        .limit(LIST_LIMIT);
-      ids = (notifs ?? []).map((n) => n.id);
-    }
-    if (!ids.length) return { ok: true };
-    const rows = ids.map((id) => ({ notification_id: id, user_id: userId }));
-    const { error } = await supabase
-      .from("notification_reads")
-      .upsert(rows, { onConflict: "notification_id,user_id" });
-    if (error) throw new Error(error.message);
-    return { ok: true };
+    const { markVisibleNotificationsRead } = await import("./notifications.server");
+    return markVisibleNotificationsRead(context.supabase, context.userId, data.ids);
   });

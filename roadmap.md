@@ -21,5 +21,6 @@
 - [x] Vídeo narrado como tutorial principal (primeiro acesso e Configurações), mantendo o passo a passo interativo como opção.
 
 # Alertas de segurança selecionados
+- [x] Corrigir os seis grupos selecionados: bloqueio de fundador, leitura de avisos, datas de boletins e perfis, origem dos históricos e decisões Pix; vinte testes aprovados e proteções verificadas na base ativa, sem alterar pagamentos reais.
 - [x] Impedir gravação de endereços nos relatórios públicos de erros; cinco testes aprovados e envio real conferido no banco sem textos livres.
 - [x] Gerar cupons aleatórios automaticamente e impedir códigos escolhidos ou alterados; não havia cupons antigos para invalidar. Validar criação e resgate em banco isolado.
