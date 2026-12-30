@@ -576,8 +576,8 @@ function ModelsPage() {
                     <strong>Tipos de boletim:</strong> BA, BO-COP e BO-TC.
                   </p>
                   <p className="text-muted-foreground">
-                    <strong>Decreto nº 8.858/2016:</strong> o uso de algemas é excepcional e exige
-                    justificativa escrita, nos termos do art. 2º.
+                    <strong>Decreto nº 8.858/2016 e Súmula Vinculante 11:</strong> as normas se complementam;
+                    o uso de algemas é excepcional e exige justificativa escrita, nos termos do art. 2º.
                   </p>
                 </div>
               </div>

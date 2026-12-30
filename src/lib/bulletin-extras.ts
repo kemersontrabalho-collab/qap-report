@@ -172,7 +172,7 @@ export function localLegalChecks(content: string): LocalCheck[] {
       id: "algemas",
       title: "Uso de algemas sem fundamentação",
       suggestion:
-        "Justifique por escrito a excepcionalidade conforme o art. 2º do Decreto nº 8.858/2016 e a Súmula Vinculante 11: resistência, fundado receio de fuga ou perigo à integridade física própria ou alheia.",
+        "Justifique por escrito a excepcionalidade e cite conjuntamente o art. 2º do Decreto nº 8.858/2016 e a Súmula Vinculante 11 do STF, que se complementam. A excepcionalidade deve decorrer de resistência, fundado receio de fuga ou perigo à integridade física própria ou alheia.",
     });
   }
   if (/(apreend|arrecad)/.test(t) && !/(lacr|acondicion|cadeia de cust)/.test(t)) {

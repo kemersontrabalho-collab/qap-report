@@ -47,6 +47,7 @@ describe("fundamentação do uso de algemas", () => {
     const issue = checks.find((check) => check.id === "algemas");
     expect(issue).toBeDefined();
     expect(issue?.suggestion).toContain("Decreto nº 8.858/2016");
+    expect(issue?.suggestion).toContain("Súmula Vinculante 11");
     expect(issue?.suggestion).toContain("por escrito");
   });
 

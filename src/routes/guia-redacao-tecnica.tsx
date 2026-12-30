@@ -189,7 +189,7 @@ function GuidePage() {
                 </p>
               </Section>
 
-              <Section icon={Scale} title="Uso de algemas: Decreto nº 8.858/2016">
+              <Section icon={Scale} title="Uso de algemas: Decreto nº 8.858/2016 e Súmula Vinculante 11">
                 <p>
                   O <strong>Decreto nº 8.858, de 26 de setembro de 2016</strong> regulamenta o art.
                   199 da Lei de Execução Penal. Seu <strong>art. 2º</strong> permite o emprego de
@@ -203,9 +203,10 @@ function GuidePage() {
                   parto, enquanto estiverem hospitalizadas.
                 </p>
                 <p>
-                  A <strong>Súmula Vinculante 11</strong> do Supremo Tribunal Federal trata do mesmo
-                  tema e permanece como referência correlata. Ela não trata da lavratura de Termo
-                  Circunstanciado sem flagrante.
+                  A <strong>Súmula Vinculante 11</strong> do Supremo Tribunal Federal complementa o decreto:
+                  ambos tratam da excepcionalidade do uso de algemas e da justificativa escrita. Por isso,
+                  devem ser citados em conjunto quando houver uso de algemas. Ela não trata da lavratura
+                  de Termo Circunstanciado sem flagrante.
                 </p>
                 <p>Outros dispositivos aparecem com frequência nos boletins:</p>
                 <ul>
@@ -224,7 +225,7 @@ function GuidePage() {
                 </ul>
                 <Tip>
                   <strong>Dica:</strong> quando houver uso de algemas, registre os fatos concretos e
-                  a justificativa escrita da excepcionalidade. Citar o decreto ou a súmula não
+                  a justificativa escrita da excepcionalidade. Citar o decreto e a súmula não
                   substitui essa fundamentação.
                 </Tip>
               </Section>
