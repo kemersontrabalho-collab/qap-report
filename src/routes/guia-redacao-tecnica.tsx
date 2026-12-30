@@ -47,7 +47,7 @@ export const Route = createFileRoute("/guia-redacao-tecnica")({
           "@type": "Article",
           headline: "Guia de Redação Técnica de Boletim de Ocorrência",
           description:
-            "Aprenda a redigir boletim de ocorrência online com linguagem técnica e jurídica. Guia completo sobre BA, BO-COP, BO-TC, Súmula Vinculante 11 e como o QAP Report automatiza a redação policial.",
+            "Aprenda a redigir boletim de ocorrência online com linguagem técnica e jurídica. Guia completo sobre BA, BO-COP, BO-TC, Decreto nº 8.858/2016, Súmula Vinculante 11 e como o QAP Report automatiza a redação policial.",
           author: { "@type": "Organization", name: "QAP Report" },
           publisher: { "@type": "Organization", name: "QAP Report" },
           mainEntityOfPage: {
@@ -189,17 +189,25 @@ function GuidePage() {
                 </p>
               </Section>
 
-              <Section icon={Scale} title="Fundamentos legais: Súmula Vinculante 11">
+              <Section icon={Scale} title="Uso de algemas: Decreto nº 8.858/2016">
                 <p>
-                  A <strong>Súmula Vinculante 11</strong> do Supremo Tribunal Federal estabelece que{" "}
-                  <em>
-                    a falta de flagrante não impede a lavratura do Termo Circunstanciado de
-                    Ocorrência
-                  </em>
-                  . Ela é uma referência constante na redação de BO-COP e BO-TC, sobretudo quando a
-                  conduta é atipicamente punível com pena mínima inferior a um ano.
+                  O <strong>Decreto nº 8.858, de 26 de setembro de 2016</strong> regulamenta o art.
+                  199 da Lei de Execução Penal. Seu <strong>art. 2º</strong> permite o emprego de
+                  algemas apenas em casos de resistência e de fundado receio de fuga ou de perigo à
+                  integridade física própria ou alheia, causado pelo preso ou por terceiros, com a
+                  excepcionalidade justificada por escrito.
                 </p>
-                <p>Além dela, outros dispositivos aparecem com frequência nos boletins:</p>
+                <p>
+                  O <strong>art. 3º</strong> veda o uso de algemas em mulheres presas durante o
+                  trabalho de parto, no trajeto entre a unidade prisional e o hospital e após o
+                  parto, enquanto estiverem hospitalizadas.
+                </p>
+                <p>
+                  A <strong>Súmula Vinculante 11</strong> do Supremo Tribunal Federal trata do mesmo
+                  tema e permanece como referência correlata. Ela não trata da lavratura de Termo
+                  Circunstanciado sem flagrante.
+                </p>
+                <p>Outros dispositivos aparecem com frequência nos boletins:</p>
                 <ul>
                   <li>
                     <strong>Art. 5º, LXIII, CF</strong> — direito do preso a identificação dos
@@ -215,8 +223,9 @@ function GuidePage() {
                   </li>
                 </ul>
                 <Tip>
-                  <strong>Dica:</strong> cite a norma aplicável sem exagerar. A citação correta
-                  demonstra técnica, mas o foco do boletim deve permanecer no fato narrado.
+                  <strong>Dica:</strong> quando houver uso de algemas, registre os fatos concretos e
+                  a justificativa escrita da excepcionalidade. Citar o decreto ou a súmula não
+                  substitui essa fundamentação.
                 </Tip>
               </Section>
 
@@ -288,8 +297,8 @@ function GuidePage() {
               <div className="rounded-2xl border bg-primary p-5 text-primary-foreground shadow-sm">
                 <h3 className="font-semibold">Experimente a QAP Report</h3>
                 <p className="mt-2 text-sm opacity-90">
-                  Crie boletins BA, BO-COP e BO-TC com linguagem técnica e apoio de IA. Menos
-                  erros, mais agilidade no plantão.
+                  Crie boletins BA, BO-COP e BO-TC com linguagem técnica e apoio de IA. Menos erros,
+                  mais agilidade no plantão.
                 </p>
                 <Link
                   to="/auth"

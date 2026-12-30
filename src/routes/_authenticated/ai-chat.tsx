@@ -42,7 +42,7 @@ const SUGGESTIONS = [
   "Qual documento devo lavrar em caso de posse de maconha para consumo pessoal?",
   "Qual a pena para furto qualificado?",
   "Diferença entre BO-COP e BO-TC?",
-  "O que exige a Súmula Vinculante 11 do STF?",
+  "O que determina o Decreto nº 8.858/2016 sobre o uso de algemas?",
 ];
 
 function AIChatPage() {

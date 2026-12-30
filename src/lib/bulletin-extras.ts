@@ -12,13 +12,7 @@ export type SeizedItem = {
   serial?: string; // numeração ou IMEI
 };
 
-export type PartyRole =
-  | "vitima"
-  | "autor"
-  | "testemunha"
-  | "condutor"
-  | "abordado"
-  | "outro";
+export type PartyRole = "vitima" | "autor" | "testemunha" | "condutor" | "abordado" | "outro";
 export type InvolvedParty = {
   id: string;
   role: PartyRole;
@@ -144,7 +138,12 @@ export type LocalCheck = { id: string; title: string; suggestion: string };
 export function localLegalChecks(content: string): LocalCheck[] {
   const t = content.toLowerCase();
   const facts = procedureFacts(content);
-  const out: LocalCheck[] = narrativeContradictions(content).map((title, i) => ({ id: `contradicao-${i}`, title, suggestion: "Confirme os fatos e retire a afirmação incompatível. Não descreva atos não realizados." }));
+  const out: LocalCheck[] = narrativeContradictions(content).map((title, i) => ({
+    id: `contradicao-${i}`,
+    title,
+    suggestion:
+      "Confirme os fatos e retire a afirmação incompatível. Não descreva atos não realizados.",
+  }));
   if (/atitude suspeita|em atitude suspeita|comportamento suspeito|nervosismo/.test(t)) {
     out.push({
       id: "suspeita",
@@ -153,7 +152,11 @@ export function localLegalChecks(content: string): LocalCheck[] {
         "Substitua por elementos concretos e observáveis: volume sob as vestes, descarte de objeto, fuga ao avistar a guarnição, denúncia específica.",
     });
   }
-  if (/(resid[êe]ncia|domic[íi]lio|casa|im[óo]vel)/.test(t) && /(adentr|ingress|entrad|busca domiciliar)/.test(t) && !/(autoriz|consent|franque|flagrante)/.test(t)) {
+  if (
+    /(resid[êe]ncia|domic[íi]lio|casa|im[óo]vel)/.test(t) &&
+    /(adentr|ingress|entrad|busca domiciliar)/.test(t) &&
+    !/(autoriz|consent|franque|flagrante)/.test(t)
+  ) {
     out.push({
       id: "domicilio",
       title: "Entrada em domicílio sem justificativa",
@@ -161,26 +164,31 @@ export function localLegalChecks(content: string): LocalCheck[] {
         "Registre a autorização expressa do morador (quem autorizou) ou a situação de flagrante que justificou o ingresso.",
     });
   }
-  if (facts.handcuffs && !/(s[úu]mula vinculante|resist|fuga|integridade)/.test(t)) {
+  if (
+    facts.handcuffs &&
+    !/(resist|fundado receio de fuga|perigo [àa] integridade|integridade f[íi]sica)/.test(t)
+  ) {
     out.push({
       id: "algemas",
       title: "Uso de algemas sem fundamentação",
       suggestion:
-        "Justifique conforme a Súmula Vinculante 11: resistência, fundado receio de fuga ou perigo à integridade física.",
+        "Justifique por escrito a excepcionalidade conforme o art. 2º do Decreto nº 8.858/2016 e a Súmula Vinculante 11: resistência, fundado receio de fuga ou perigo à integridade física própria ou alheia.",
     });
   }
   if (/(apreend|arrecad)/.test(t) && !/(lacr|acondicion|cadeia de cust)/.test(t)) {
     out.push({
       id: "custodia",
       title: "Cadeia de custódia incompleta",
-      suggestion: "Informe acondicionamento, lacre e destino dos materiais apreendidos (Lei 13.964/19).",
+      suggestion:
+        "Informe acondicionamento, lacre e destino dos materiais apreendidos (Lei 13.964/19).",
     });
   }
   if (facts.arrest && !/(direito|sil[êe]ncio|lxiii)/.test(t)) {
     out.push({
       id: "direitos",
       title: "Leitura de direitos não registrada",
-      suggestion: "Confirme se os direitos constitucionais foram informados (Art. 5º, LXIII, CF/88) e registre somente o que foi realizado.",
+      suggestion:
+        "Confirme se os direitos constitucionais foram informados (Art. 5º, LXIII, CF/88) e registre somente o que foi realizado.",
     });
   }
   return out;

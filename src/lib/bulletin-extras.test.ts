@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   ROLE_LABEL,
+  localLegalChecks,
   partyLine,
   partiesToText,
   type PartyRole,
@@ -35,5 +36,24 @@ describe("categoria Abordado nos envolvidos", () => {
       { id: "2", role: "vitima", name: "Maria Souza" },
     ]);
     expect(text).toBe("• Abordado: João da Silva\n• Vítima: Maria Souza");
+  });
+});
+
+describe("fundamentação do uso de algemas", () => {
+  it("exige justificativa concreta e orienta pelo Decreto nº 8.858/2016", () => {
+    const checks = localLegalChecks(
+      "O uso de algemas foi empregado nos termos da Súmula Vinculante 11.",
+    );
+    const issue = checks.find((check) => check.id === "algemas");
+    expect(issue).toBeDefined();
+    expect(issue?.suggestion).toContain("Decreto nº 8.858/2016");
+    expect(issue?.suggestion).toContain("por escrito");
+  });
+
+  it("não aponta falta de fundamentação quando a resistência foi relatada", () => {
+    const checks = localLegalChecks(
+      "O uso de algemas foi empregado diante da resistência do autor, com a excepcionalidade justificada por escrito.",
+    );
+    expect(checks.some((check) => check.id === "algemas")).toBe(false);
   });
 });

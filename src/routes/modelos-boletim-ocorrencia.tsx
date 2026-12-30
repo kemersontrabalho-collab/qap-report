@@ -463,8 +463,8 @@ function ModelsPage() {
             </h1>
             <p className="mt-4 text-base text-muted-foreground md:text-lg">
               Textos técnicos e jurídicos prontos para copiar, preencher e usar em ocorrências de
-               roubo, furto, perda de documentos, lesão corporal e dano. Edite
-              com a QAP Report em segundos.
+              roubo, furto, perda de documentos, lesão corporal e dano. Edite com a QAP Report em
+              segundos.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
@@ -576,8 +576,8 @@ function ModelsPage() {
                     <strong>Tipos de boletim:</strong> BA, BO-COP e BO-TC.
                   </p>
                   <p className="text-muted-foreground">
-                    <strong>Súmula Vinculante 11:</strong> ausência de flagrante não impede o Termo
-                    Circunstanciado.
+                    <strong>Decreto nº 8.858/2016:</strong> o uso de algemas é excepcional e exige
+                    justificativa escrita, nos termos do art. 2º.
                   </p>
                 </div>
               </div>
