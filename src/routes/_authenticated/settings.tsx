@@ -33,6 +33,7 @@ import { sendSupportMessage } from "@/lib/support.functions";
 import { deleteMyAccount } from "@/lib/account.functions";
 import { saveExistingBulletin } from "@/lib/library.functions";
 import { getMySubscriptionStatus } from "@/lib/subscription.functions";
+import { hasLifetimeAccess } from "@/lib/subscription-access";
 import { CATEGORIES_BY_TYPE } from "@/lib/bulletin-categories";
 import { CategorySearch } from "@/components/CategorySearch";
 import { DevicePermissions } from "@/components/DevicePermissions";
@@ -204,7 +205,9 @@ function SettingsPage() {
             <Crown className="h-4 w-4 text-primary" /> Assinatura
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Ative seu plano mensal, resgate um código promocional ou envie comprovante de Pix.
+            {hasLifetimeAccess(access)
+              ? "Acesso vitalício ativo. Você não precisa inserir código nem realizar pagamento."
+              : "Ative seu plano mensal, resgate um código promocional ou envie comprovante de Pix."}
           </p>
           <Link
             to="/assinar"

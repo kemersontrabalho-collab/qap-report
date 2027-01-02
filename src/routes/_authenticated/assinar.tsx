@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { AppShell } from "@/components/AppShell";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -12,6 +12,7 @@ import {
 } from "@/lib/subscription.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { COUPON_CODE_PATTERN, normalizeCouponCode } from "@/lib/coupon-code";
+import { hasLifetimeAccess } from "@/lib/subscription-access";
 
 import {
   Loader2,
@@ -73,6 +74,7 @@ function AssinarPage() {
 
   const pendingPix = status?.pendingPix ?? null;
   const sub = status?.subscription ?? null;
+  const lifetimeAccess = hasLifetimeAccess(status);
 
   const activePlan = useMemo(() => {
     if (!sub) return null;
@@ -104,7 +106,9 @@ function AssinarPage() {
         <div>
           <h1 className="text-2xl font-bold">Assinatura QAP Report</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Libere todas as funcionalidades do assistente de redação policial.
+            {lifetimeAccess
+              ? "Seu acesso vitalício já está liberado. Não é necessário inserir código nem realizar pagamento."
+              : "Libere todas as funcionalidades do assistente de redação policial."}
           </p>
         </div>
 
@@ -153,7 +157,13 @@ function AssinarPage() {
           </section>
         )}
 
-        {pendingPix && step === "plans" && (
+        {lifetimeAccess && (
+          <Link to="/dashboard" className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-medium text-primary-foreground">
+            Ir para o painel
+          </Link>
+        )}
+
+        {!lifetimeAccess && pendingPix && step === "plans" && (
           <PendingPixCard
             pendingPix={pendingPix}
             onCanceled={() => qc.invalidateQueries({ queryKey: ["my-subscription"] })}
@@ -161,7 +171,7 @@ function AssinarPage() {
         )}
 
         {/* Fluxo passo-a-passo */}
-        {step === "plans" && (
+        {!lifetimeAccess && step === "plans" && (
           <PlanSelector
             selected={plan}
             onSelect={(p) => {
@@ -171,7 +181,7 @@ function AssinarPage() {
           />
         )}
 
-        {step === "hasCoupon" && (
+        {!lifetimeAccess && step === "hasCoupon" && (
           <HasCouponStep
             onBack={() => setStep("plans")}
             onYes={() => setStep("coupon")}
@@ -179,7 +189,7 @@ function AssinarPage() {
           />
         )}
 
-        {step === "coupon" && (
+        {!lifetimeAccess && step === "coupon" && (
           <CouponStep
             onBack={() => setStep("hasCoupon")}
             onRedeemed={() => {
@@ -189,7 +199,7 @@ function AssinarPage() {
           />
         )}
 
-        {step === "pix" && (
+        {!lifetimeAccess && step === "pix" && (
           <PixStep
             plan={plan}
             onBack={() => setStep("hasCoupon")}
